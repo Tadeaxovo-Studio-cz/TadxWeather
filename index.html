@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="cs">
 <head>
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin><link rel="dns-prefetch" href="https://geocoding-api.open-meteo.com"><link rel="dns-prefetch" href="https://air-quality-api.open-meteo.com">
 <script>try{if(sessionStorage.getItem('tadx.seen'))document.documentElement.classList.add('seen')}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -709,6 +710,181 @@ html[data-bt=big] .seg button{min-height:54px;font-size:17px}
 html[data-bt=big] .fc{padding:13px 20px;font-size:17px}
 html[data-bt=big] .day{padding:14px 0}
 html[data-bt=big] .cancel{font-size:19px;padding:12px 8px}
+
+/* ============ 3.6 ============ */
+/* dock */
+.dock{height:70px;padding:0 10px;gap:4px;border-radius:35px;justify-content:space-around;background:rgba(16,24,60,.9);box-shadow:0 14px 40px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.1)}
+html[data-mode=light] .dock{background:rgba(255,255,255,.93);box-shadow:0 14px 40px rgba(20,40,90,.22),inset 0 1px 0 #fff}
+.dk{flex:1;height:56px;width:auto;border-radius:22px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative}
+.dk .dl{font-size:11.5px;font-weight:600;opacity:.88}
+.dk svg{width:23px;height:23px;transition:transform .5s var(--spring)}.dk:active svg{transform:scale(.78)}
+.dk.mid{flex:0 0 76px;height:60px;margin-top:-20px;border-radius:25px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#10203a;box-shadow:0 10px 26px color-mix(in srgb,var(--a2) 55%,transparent);transition:transform .45s var(--spring)}
+.dk.mid:active{transform:scale(.92)}
+html[data-bt=big] .dk::after{content:none}html[data-bt=big] .dock{height:86px}html[data-bt=big] .dk .dl{font-size:13.5px}html[data-bt=big] .dk{height:68px;width:auto}
+.pager{position:fixed;left:50%;bottom:calc(var(--sb) + 92px);transform:translateX(-50%);z-index:6;border-radius:99px;background:rgba(16,24,60,.6);padding:0 8px;transition:transform .55s var(--ease),opacity .4s}
+html[data-mode=light] .pager{background:rgba(255,255,255,.75)}
+.pager:has(.dkd:empty){display:none}.dock.hide+.pager{opacity:0;transform:translate(-50%,50px)}
+html[data-bt=big] .pager{bottom:calc(var(--sb) + 108px)}
+/* offline / online letadlo */
+.net{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:120;display:flex;justify-content:center;pointer-events:none;transform:translateY(-150%);opacity:0;transition:transform .75s var(--spring),opacity .4s}
+.net.show{transform:none;opacity:1}
+.net-pill{position:relative;display:flex;align-items:center;gap:12px;padding:11px 20px 13px 12px;border-radius:22px;color:#fff;max-width:calc(100% - 28px);background:linear-gradient(135deg,#4a3516,#2e2412);border:1px solid rgba(255,255,255,.16);box-shadow:0 14px 34px rgba(0,0,0,.4);transition:background .7s;overflow:hidden}
+.net.on .net-pill{background:linear-gradient(135deg,#14503a,#0e3a2b)}
+.net-ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.13);flex:none}.net-ic .li,.net-ic svg{width:22px;height:22px}
+.net.off .net-ic{color:#ffd27a;animation:netp 2.4s ease-in-out infinite}.net.on .net-ic{color:#7dffc0}
+@keyframes netp{50%{transform:scale(1.14);background:rgba(255,210,122,.25)}}
+.net-t b{display:block;font-size:15px;font-weight:600}.net-t small{font-size:12.5px;opacity:.82}
+.net-run{position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;opacity:.55;background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 8px,transparent 8px 16px)}
+.plane{position:fixed;left:0;top:0;width:46px;height:46px;z-index:121;pointer-events:none;opacity:0;color:var(--a1);filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.plane svg{width:100%;height:100%}
+.plane::before{content:"";position:absolute;right:90%;top:50%;width:120px;height:2px;margin-top:-1px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85))}
+/* účet TadxSystem */
+#auth{position:fixed;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,8,22,.62);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+#auth.show{opacity:1;visibility:visible}
+.au-card{position:relative;width:100%;max-width:480px;max-height:94%;display:flex;flex-direction:column;border-radius:34px 34px 0 0;color:var(--txt);padding:22px 22px calc(var(--sb) + 20px);background:radial-gradient(120% 55% at 50% 0%,color-mix(in srgb,var(--a2) 24%,transparent),transparent 62%),var(--pn);box-shadow:0 -20px 60px rgba(0,0,0,.45);transform:translateY(100%);transition:transform .6s var(--ease)}
+#auth.show .au-card{transform:none}
+.au-x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;background:rgba(128,128,128,.2);font-size:24px;line-height:1;transition:transform .35s var(--spring)}.au-x:active{transform:scale(.85) rotate(90deg)}
+.au-brand{display:flex;flex-direction:column;align-items:center;gap:6px;margin:2px 0 12px}
+.au-brand .tl{filter:drop-shadow(0 10px 20px rgba(0,0,0,.3));animation:aufl 5s ease-in-out infinite}@keyframes aufl{50%{transform:translateY(-5px) rotate(-3deg)}}
+.au-wm{font-size:24px;font-weight:600;letter-spacing:-.4px}.au-wm b{font-weight:600;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.au-views{overflow-y:auto;overflow-x:hidden;padding:2px 2px 6px}
+.au-views.v-f>*{animation:auf .55s var(--ease) both}.au-views.v-b>*{animation:aub .55s var(--ease) both}
+@keyframes auf{from{opacity:0;transform:translateX(34px)}}@keyframes aub{from{opacity:0;transform:translateX(-34px)}}
+.au-views h2{font-size:26px;font-weight:600;letter-spacing:-.4px;margin-bottom:4px}
+.aus{color:var(--muted);font-size:15px;margin-bottom:16px;line-height:1.4}
+.af{display:block;margin-bottom:12px}.af>span{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.ai{display:flex;align-items:center;height:54px;border-radius:16px;padding:0 14px;background:rgba(128,128,128,.15);border:1.5px solid transparent;transition:border-color .3s,box-shadow .3s,background .3s}
+.ai:focus-within{border-color:var(--a1);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 22%,transparent);background:rgba(128,128,128,.1)}
+.ai.bad{border-color:#ff5a5f;animation:shake .45s}
+.ai input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:17px;color:inherit}
+.eye{width:36px;height:36px;display:grid;place-items:center;color:var(--muted);border-radius:10px;transition:color .3s,transform .35s var(--spring)}.eye svg{width:21px;height:21px}.eye.on{color:var(--a1)}.eye:active{transform:scale(.85)}
+.aerr{max-height:0;overflow:hidden;color:#ff7a7f;font-size:14px;font-weight:500;opacity:0;transition:max-height .4s,opacity .3s,margin .3s}.aerr.on{max-height:70px;opacity:1;margin:0 0 10px}
+.au-link{display:block;margin:2px 0 14px auto;color:var(--a1);font-size:14.5px;font-weight:600;padding:4px}
+.au-or{display:flex;align-items:center;gap:12px;margin:16px 0 12px;color:var(--faint);font-size:13px}.au-or::before,.au-or::after{content:"";flex:1;height:1px;background:rgba(128,128,128,.28)}
+.au-sw{text-align:center;margin-top:16px;font-size:15px;color:var(--muted)}.au-sw button{color:var(--a1);font-weight:600;padding:4px 3px}
+.au-code{padding:14px 16px;border-radius:18px;margin-bottom:14px;text-align:center;background:color-mix(in srgb,var(--a1) 16%,transparent);border:1px dashed color-mix(in srgb,var(--a1) 60%,transparent)}
+.au-code small{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;line-height:1.35}.au-code b{font-size:30px;letter-spacing:8px;font-weight:600;font-variant-numeric:tabular-nums}
+.au-ok{width:96px;height:96px;margin:18px auto 14px}.au-ok svg{width:100%;height:100%;fill:none;stroke:#3fd17f;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.au-ok circle{stroke-dasharray:150;stroke-dashoffset:150;animation:dsh .8s .1s var(--ease) forwards}.au-ok path{stroke-dasharray:50;stroke-dashoffset:50;animation:dsh .5s .7s var(--ease) forwards}@keyframes dsh{to{stroke-dashoffset:0}}
+.au-views .ob-btn{margin-top:4px}.ob-btn.busy{opacity:.7;pointer-events:none}
+.pwm{margin:-2px 0 14px}.pwb{display:flex;gap:5px}.pwb i{flex:1;height:6px;border-radius:4px;background:rgba(128,128,128,.28);transition:background .4s,transform .4s var(--spring)}.pwb i.on{transform:scaleY(1.4)}
+.pwl{display:flex;justify-content:flex-end;margin:6px 0 8px;font-size:13px;font-weight:600}.pwt{transition:color .4s}
+.pwr{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}.pwr li{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.25;color:var(--muted);transition:color .3s}
+.ck{width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(128,128,128,.55);display:grid;place-items:center;flex:none;transition:background .35s,border-color .35s,transform .45s var(--spring)}
+.ck svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.3);transition:opacity .3s,transform .45s var(--spring)}
+.pwr li.ok{color:var(--txt)}.pwr li.ok .ck{background:#3fd17f;border-color:#3fd17f;transform:scale(1.12)}.pwr li.ok .ck svg{opacity:1;transform:none}
+.tsys{display:flex;align-items:center;gap:14px;padding:16px}.tsys .tx b{font-size:18px;font-weight:600;display:block}
+.tsys .tx b i{font-style:normal;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}.tsys .tx small{font-size:13px;color:var(--muted)}
+.tsys-b{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 12px}
+.tb{height:48px;border-radius:16px;font-weight:600;font-size:16px;background:rgba(128,128,128,.2);transition:transform .35s var(--spring)}.tb.pri{background:linear-gradient(90deg,var(--a1),var(--a2));color:#10203a}.tb:active{transform:scale(.95)}
+.tsys-g{padding:0 16px 16px}
+/* písmo, rozestupy, jednoduché pozadí */
+html[data-font=lex] *{font-family:'Lexend',system-ui,sans-serif!important}
+html[data-font=atk] *{font-family:'Atkinson Hyperlegible',system-ui,sans-serif!important}
+html[data-font=dys] *{font-family:'OpenDyslexic','Lexend','Comic Sans MS','Comic Neue','Trebuchet MS',sans-serif!important}
+html[data-lsp=on] body{letter-spacing:.03em;word-spacing:.16em;line-height:1.6}
+html[data-pbg=on] #fx,html[data-pbg=on] .orb,html[data-pbg=on] .hero::after{display:none!important}
+html[data-pbg=on] .bg{background:#0e1a3c!important}html[data-pbg=on][data-mode=light] .bg{background:#e9f1fc!important}
+html[data-pbg=on] .hero{min-height:0;padding-bottom:30px}
+/* vyhledávání */
+.sbar{height:56px;border-radius:20px;padding:0 16px;background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .4s var(--spring),box-shadow .4s,border-color .3s}
+.sbar:focus-within{border-color:var(--a1);background:rgba(255,255,255,.1);transform:translateY(-1px);box-shadow:0 0 0 4px color-mix(in srgb,var(--a1) 22%,transparent),0 12px 30px rgba(0,0,0,.22)}
+.sbar svg{color:var(--a1);transition:transform .4s var(--spring)}.sbar:focus-within svg{transform:scale(1.18) rotate(-8deg)}
+.res{padding:12px 14px;border-radius:22px;margin-bottom:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09)}
+.res:active{transform:scale(.975);background:rgba(255,255,255,.13)}
+.flag{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 32%,transparent),color-mix(in srgb,var(--a2) 22%,transparent))}
+.res.loc{background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 26%,transparent),color-mix(in srgb,var(--a2) 14%,transparent));border-color:color-mix(in srgb,var(--a1) 45%,transparent)}
+.sec{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--muted);margin:18px 4px 10px}
+.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.2),transparent)}
+.rchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 2px}
+.rc{padding:9px 16px;border-radius:99px;font-size:15px;background:color-mix(in srgb,var(--a1) 16%,transparent);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);transition:transform .35s var(--spring);animation:up .5s var(--ease) both}.rc:active{transform:scale(.92)}
+html[data-mode=light] .res{background:rgba(255,255,255,.75);border-color:rgba(16,32,58,.08)}
+html[data-mode=light] .sbar{background:rgba(255,255,255,.85);border-color:rgba(16,32,58,.12)}
+/* karty */
+.card{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 34px rgba(0,0,0,.18)}
+.card::before{content:"";position:absolute;left:22px;right:22px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--a1),var(--a2),transparent);opacity:.5}
+.card-h .li{width:28px;height:28px;padding:6px;border-radius:10px;color:var(--a1);background:color-mix(in srgb,var(--a1) 20%,transparent)}
+.card:active{transform:scale(.99)}
+html[data-mode=light] .card{box-shadow:inset 0 1px 0 #fff,0 14px 34px rgba(20,40,90,.12)}
+/* onboarding */
+#onb>*{position:relative;z-index:1}
+#onb::before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;left:50%;top:4%;margin-left:-220px;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--a2) 38%,transparent),transparent);animation:obg 9s ease-in-out infinite}
+@keyframes obg{50%{transform:scale(1.15);opacity:.65}}
+.ob-prog{position:absolute!important;top:calc(env(safe-area-inset-top,0px) + 8px);left:22px;right:22px;height:4px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
+.ob-prog i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .6s var(--ease)}
+.ob-pg>*{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .75s var(--ease)}
+.ob-pg.act>*{opacity:1;transform:none}.ob-pg.act>:nth-child(2){transition-delay:.08s}.ob-pg.act>:nth-child(3){transition-delay:.16s}.ob-pg.act>:nth-child(4){transition-delay:.24s}
+.ob-art{animation:obf 5s ease-in-out infinite}@keyframes obf{50%{transform:translateY(-9px)}}
+.ob-btn{box-shadow:0 12px 28px color-mix(in srgb,var(--a2) 42%,transparent)}
+.ob-acc{display:grid;gap:10px;width:100%;max-width:340px;margin-top:8px}.ob-acc .tb{height:54px}
+
+/* ============ 3.7 ============ */
+.of-h{font-size:19px;font-weight:600;margin:2px 0 4px}.of-s{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.of-c{display:flex;flex-wrap:wrap;gap:8px}
+.of-c span{display:flex;align-items:center;gap:7px;padding:9px 13px;border-radius:16px;font-size:14.5px;background:color-mix(in srgb,var(--a1) 14%,transparent);border:1px solid color-mix(in srgb,var(--a1) 30%,transparent);animation:up .55s var(--ease) both;animation-delay:calc(var(--k)*.06s + .15s)}
+.of-c b{font-size:19px;font-weight:400}
+.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.pt.now{border-color:var(--a1);background:color-mix(in srgb,var(--a1) 16%,transparent)}
+.pt svg{width:38px;height:38px}.pt-n{font-size:12.5px;color:var(--muted);font-weight:600}.pt-t{font-size:20px;font-weight:500}.pt-p{font-size:12.5px;color:#8ccaff;min-height:16px}
+html[data-mode=light] .pt{background:rgba(255,255,255,.7);border-color:rgba(16,32,58,.08)}
+.pr{display:flex;align-items:center;gap:6px;padding:10px 10px 10px 14px;border-radius:20px;margin-bottom:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);animation:up .5s var(--ease) both}
+html[data-mode=light] .pr{background:rgba(255,255,255,.75);border-color:rgba(16,32,58,.08)}
+.pr-main{flex:1;min-width:0;text-align:left;padding:4px 0}.pr-main b{display:block;font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-main small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-b{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:16px;background:rgba(128,128,128,.16);transition:transform .35s var(--spring),background .25s}
+.pr-b:active{transform:scale(.85)}.pr-b.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#10203a}.pr-b.dn{background:rgba(255,90,95,.2)}
+.plc-add{margin:2px 0 14px}.plc-add .tb{width:100%}.plc-e{text-align:center;color:var(--muted);padding:30px 10px;line-height:1.5}.plc-n{font-size:13px;color:var(--muted);line-height:1.5;margin:12px 4px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cm{padding:16px 10px 10px;border-radius:24px;text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);animation:up .55s var(--ease) both}
+html[data-mode=light] .cm{background:rgba(255,255,255,.75);border-color:rgba(16,32,58,.08)}
+.cm h3{font-size:16px;font-weight:600;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cm svg{width:54px;height:54px}
+.cm .big2{font-size:46px;font-weight:300;line-height:1.05;margin:4px 0 8px}
+.cm .rw{display:flex;justify-content:space-between;gap:6px;font-size:13.5px;padding:8px 2px;border-top:1px solid rgba(128,128,128,.22)}.cm .rw span{color:var(--muted)}
+.cmp-s{margin:16px 4px 0;text-align:center;font-size:16px;font-weight:500;line-height:1.4}
+.ac-h{display:flex;align-items:center;gap:14px;margin:6px 0 14px}.ac-h h2{margin:0}
+.ac-av,.av{font-size:30px}
+.ac-av{width:64px;height:64px;border-radius:22px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 40%,transparent),color-mix(in srgb,var(--a2) 30%,transparent))}
+.ac-st{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.ac-st>div{padding:12px;border-radius:18px;text-align:center;background:rgba(128,128,128,.14)}
+.ac-st b{display:block;font-size:19px;font-weight:600}.ac-st small{font-size:12.5px;color:var(--muted)}
+.ac-l{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.ac-avs{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;padding:4px 3px}
+.ac-avs button{flex:none;width:48px;height:48px;border-radius:16px;font-size:24px;background:rgba(128,128,128,.16);transition:transform .35s var(--spring),box-shadow .3s}
+.ac-avs button.on{box-shadow:0 0 0 2.5px var(--a1);transform:scale(1.08)}
+.ac-b{width:100%;margin-bottom:12px}.ac-list{display:grid;gap:8px}
+.ac-r{text-align:left;padding:14px 16px;border-radius:16px;font-size:16px;background:rgba(128,128,128,.15);transition:transform .35s var(--spring)}.ac-r:active{transform:scale(.98)}.ac-r.danger{color:#ff7a7f}
+.tsys-b.one{grid-template-columns:1fr}.ob-btn.danger{background:linear-gradient(90deg,#ff5a5f,#ff8a4c);color:#fff}
+
+/* ============ 3.8: letadlo v toastu ============ */
+.net-pill{padding:8px 18px 8px 8px;gap:13px;align-items:center}
+.net-sky{position:relative;width:96px;height:56px;border-radius:17px;overflow:hidden;flex:none;background:linear-gradient(180deg,#1b2b5e,#3d5aa8 68%,#f2b57a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:background .8s}
+.net.off .net-sky{background:linear-gradient(180deg,#171b33,#2b3150 68%,#4b4663)}
+.net-sky .cl{position:absolute;height:8px;border-radius:8px;background:rgba(255,255,255,.38);animation:ncl 8s linear infinite}
+.net-sky .c1{width:28px;top:9px;left:60px}.net-sky .c2{width:18px;top:24px;left:14px;opacity:.65;animation-duration:12s}
+@keyframes ncl{from{transform:translateX(50px)}to{transform:translateX(-120px)}}
+.net-sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;background:#161a2c}
+.rwy{position:absolute;left:0;right:0;bottom:3px;height:2px;z-index:1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.9) 0 8px,transparent 8px 15px)}
+.net-sky.mv .rwy{animation:rwm .45s linear infinite}@keyframes rwm{to{background-position:-15px 0}}
+.net.off .rwy{animation:rwl 1.6s ease-in-out infinite}@keyframes rwl{50%{opacity:.35}}
+.npl{position:absolute;left:0;bottom:7px;width:44px;height:22px;z-index:2;transform-origin:50% 75%}
+.npl svg{width:100%;height:100%;overflow:visible}
+.npl::before{content:"";position:absolute;right:96%;top:44%;width:34px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85));opacity:0}
+.npl.gone{opacity:0;transform:translateX(26px)}.npl.rest{transform:translateX(26px)}
+.npl.take{animation:ntk 2.6s cubic-bezier(.5,.1,.6,1) forwards}.npl.take::before{animation:ntr 2.6s forwards}
+.npl.land{animation:nld 3s cubic-bezier(.2,.55,.35,1) forwards}.npl.land::before{animation:ntr 3s forwards}
+@keyframes ntk{0%{transform:translate(26px,0) rotate(0)}22%{transform:translate(32px,0) rotate(0)}42%{transform:translate(52px,0) rotate(0)}60%{transform:translate(76px,-8px) rotate(-12deg)}100%{transform:translate(170px,-44px) rotate(-18deg);opacity:0}}
+@keyframes nld{0%{transform:translate(-80px,-44px) rotate(12deg);opacity:0}12%{opacity:1}52%{transform:translate(-10px,-11px) rotate(8deg)}68%{transform:translate(2px,-1px) rotate(1deg)}74%{transform:translate(7px,-4px) rotate(-3deg)}82%{transform:translate(13px,0) rotate(0)}100%{transform:translate(26px,0) rotate(0)}}
+@keyframes ntr{0%,40%{opacity:0}60%,75%{opacity:.9}100%{opacity:0}}
+.npl.take .gear{animation:gOut 2.6s forwards}.npl.land .gear{animation:gIn 3s forwards}
+@keyframes gOut{0%,50%{opacity:1}62%,100%{opacity:0}}@keyframes gIn{0%,46%{opacity:0}60%,100%{opacity:1}}
+.net-t{min-width:0}
+.net-b{pointer-events:auto;display:inline-block;margin-top:7px;padding:6px 14px;border-radius:99px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(255,255,255,.18);transition:transform .35s var(--spring),background .25s}
+.net-b:active{transform:scale(.92)}.net-b.busy{opacity:.7;pointer-events:none}
+
+/* ============ 3.8: opravy ============ */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid>*,#main>*,.card{min-width:0}
+.card,.card *{overflow-wrap:anywhere}.card svg,.card .li{overflow-wrap:normal}
+html,body{max-width:100%}
 </style>
 </head>
 <body>
@@ -763,7 +939,13 @@ html[data-bt=big] .cancel{font-size:19px;padding:12px 8px}
 <div class="srow"><button class="cancel hidden" id="sback">‹ Zpět</button><div id="stitle" style="flex:1;font-size:24px;font-weight:600;padding-left:4px">Nastavení</div><button class="cancel" data-sclose>Hotovo</button></div>
 <div class="set" id="setBody"></div></div></div>
 <div class="sheet" id="dsheet" role="dialog" aria-modal="true" aria-label="Detail dne" aria-hidden="true"><div class="sheet-bd" data-dclose></div><div class="panel"><div class="grab"></div><div class="srow"><div id="dtitle" style="flex:1;font-size:22px;font-weight:600;padding-left:4px"></div><button class="dnav" id="dprev" aria-label="Předchozí den">‹</button><button class="dnav" id="dnext" aria-label="Další den">›</button><button class="cancel" data-dclose>Hotovo</button></div><div class="set" id="dBody"></div></div></div>
-<nav class="dock" aria-label="Navigace"><button class="dk" id="dkSet" data-l="Nastavení" aria-label="Nastavení"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="8.5" cy="17" r="2.4"/></svg></button><div class="dkd" id="dots"></div><button class="dk" id="dkSearch" data-l="Hledat" aria-label="Hledat město"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button></nav>
+<nav class="dock" aria-label="Navigace"><button class="dk" id="dkLoc" aria-label="Moje poloha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="dl">Poloha</span></button><button class="dk mid" id="dkSearch" aria-label="Hledat město"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="dl">Hledat</span></button><button class="dk" id="dkSet" aria-label="Nastavení"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="8.5" cy="17" r="2.4"/></svg><span class="dl">Nastavení</span></button></nav>
+<div class="pager" id="pager"><div class="dkd" id="dots"></div></div>
+<div id="net" class="net" aria-live="polite" role="status"><div class="net-pill"><div class="net-sky" id="netI"><i class="cl c1"></i><i class="cl c2"></i><div class="rwy"></div><div class="npl gone" id="netPl"><svg viewBox="0 0 64 32" aria-hidden="true"><g class="gear"><path d="M22 23v4M46 23v4" stroke="#1d2033" stroke-width="2"/><circle cx="22" cy="28" r="3" fill="#1d2033"/><circle cx="46" cy="28" r="3" fill="#1d2033"/></g><path d="M5 10L2 1h8l8 9z" fill="var(--a2)"/><path d="M4 17c0-5 7-8 16-8h26c9 0 15 4 16 8-1 4-7 7-16 7H20C11 24 4 22 4 17z" fill="#fff"/><path d="M6 18h54" stroke="var(--a1)" stroke-width="2.2" stroke-linecap="round"/><path d="M31 17L23 29h10l10-12z" fill="var(--a2)"/><circle cx="52" cy="14.5" r="2" fill="#7fb4ff"/><circle cx="44" cy="14.5" r="1.6" fill="#9ccaff"/><circle cx="37" cy="14.5" r="1.6" fill="#9ccaff"/></svg></div></div><div class="net-t" id="netT"></div></div></div>
+<div id="auth" class="hidden" role="dialog" aria-label="Přihlášení TadxSystem"><div class="au-card"><button class="au-x" id="auX" aria-label="Zavřít">×</button><div class="au-brand" id="auB"></div><div class="au-views" id="auV"></div></div></div>
+<div class="sheet" id="plc" role="dialog" aria-modal="true" aria-label="Moje místa" aria-hidden="true"><div class="sheet-bd" data-pclose></div><div class="panel"><div class="grab"></div>
+<div class="srow"><button class="cancel hidden" id="plcBack">‹ Zpět</button><div id="plcT" style="flex:1;font-size:24px;font-weight:600;padding-left:4px">Moje místa</div><button class="cancel" data-pclose>Hotovo</button></div>
+<div class="set" id="plcBody"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="sbub" id="sbub" aria-hidden="true"></div>
 <div id="onb" class="hidden" role="dialog" aria-label="Úvod do aplikace"></div>
@@ -1342,9 +1524,31 @@ function locate(){
 /* ---------- v2: mode, clock, account, settings ---------- */
 const GOOGLE_CLIENT_ID=''; // <- vlož své Google OAuth Client ID (Web application)
 const GOOGLE_READY=false;  // zapni (true), až bude přihlášení přes Google hotové; do té doby je tlačítko zamčené
-const APP_VER='3.5';
+const APP_VER='3.8';
 const TAGN={n:'Nové',i:'Vylepšeno',f:'Opraveno'};
 const CHANGELOG=[
+ {v:'3.8',d:'8. 12. 2026',t:'Letadlo v offline hlášení a optimalizace',items:[
+  ['n','Offline hlášení má 2D letadlo na dráze: při ztrátě připojení odletí, po obnovení přistane'],
+  ['n','Tlačítko Zkusit znovu v offline hlášení'],
+  ['n','Animace krajiny se pozastaví, když je otevřený panel, aplikace na pozadí nebo jsi odscrolloval daleko'],
+  ['n','Rychlejší první načtení dat díky předpřipojení k serverům počasí'],
+  ['f','Oprava vodorovného posouvání stránky na úzkých telefonech (320 px a méně)'],
+  ['f','Dlouhé texty v kartách se správně zalamují']]},
+ {v:'3.7',d:'7. 12. 2026',t:'Moje místa, porovnání a správa účtu',items:[
+  ['n','Karta Co na sebe: tipy na oblečení podle pocitové teploty, deště, větru a UV'],
+  ['n','Karta Dnes po částech: noc, ráno, odpoledne a večer'],
+  ['n','Moje místa: řazení, odebírání a domovské místo, které se otevře po spuštění'],
+  ['n','Porovnání dvou měst vedle sebe'],
+  ['n','Správa účtu TadxSystem: avatar, jméno, změna hesla, záloha a obnova míst, smazání účtu'],
+  ['n','Ochrana před hádáním hesla: po pěti pokusech krátká pauza'],
+  ['f','Z úvodu odstraněna nabídka účtu, účet je jen v nastavení']]},
+ {v:'3.6',d:'6. 12. 2026',t:'Účet TadxSystem, letadlo a nový dock',items:[
+  ['n','Přihlášení e-mailem a heslem: účet TadxSystem, kontrola síly hesla s požadavky a obnova zapomenutého hesla'],
+  ['n','Offline hlášení s letadlem: při ztrátě připojení letadlo odletí, po obnovení přiletí a přistane'],
+  ['n','Nový dock s popisky Poloha, Hledat a Nastavení, tečky měst nad ním'],
+  ['n','Písma pro dyslektiky (Lexend, Atkinson, Dyslexie), široké rozestupy a jednoduché pozadí pro seniory'],
+  ['n','Nové vyhledávání měst s nedávno hledanými místy, vzhled karet a plynulé objevování při scrollu'],
+  ['n','Vylepšený úvod s ukazatelem postupu a výběrem písma']]},
  {v:'3.5',d:'1. 12. 2026',t:'Kluk a holka v nové krajině',items:[
   ['n','Místo ducha stojí v krajině kluk Zef nebo holka Luma a oblékají se podle počasí: čepice a brýle na slunce, pláštěnka s deštníkem, zimní bunda se šálou, čepice na spaní'],
   ['n','Nová krajina: hory se sněhovými čepicemi, listnaté i jehličnaté stromy, chaloupka s kouřícím komínem a svítícím oknem, květiny na louce a sněhulák při sněžení'],
@@ -1619,6 +1823,227 @@ m.addEventListener('touchend',e=>{if(!ok)return;const t=e.changedTouches[0],dx=t
   const p=S.place,i=S.favs.findIndex(f=>p&&Math.abs(f.lat-p.lat)<.01&&Math.abs(f.lon-p.lon)<.01),n=i<0?(dx<0?0:-1):i+(dx<0?1:-1);
   if(n>=0&&n<S.favs.length){vib();S.lastTemp=null;load(S.favs[n])}},{passive:true})}
 
+/* ============ 3.6 ============ */
+OPT.font=OPT.font||'std';OPT.lsp=OPT.lsp||'0';OPT.pbg=OPT.pbg||'0';
+const FL={lex:'family=Lexend:wght@300;400;500;600',atk:'family=Atkinson+Hyperlegible:wght@400;700',dys:'family=Lexend:wght@300;400;500;600'},fontL={};
+function fontLoad(f){if(f==='dys'&&!fontL.dys){fontL.dys=1;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.cdnfonts.com/css/opendyslexic';document.head.appendChild(l)}
+  const q=FL[f];if(q&&!fontL[q]){fontL[q]=1;const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+q+'&display=swap';document.head.appendChild(l)}}
+{const _a=applyLook;applyLook=function(){_a();const r=document.documentElement;r.dataset.font=OPT.font||'std';r.dataset.lsp=OPT.lsp==='1'?'on':'off';r.dataset.pbg=OPT.pbg==='1'?'on':'off';fontLoad(OPT.font)}}
+{const _s=setSenior;setSenior=function(v){_s(v);setOpt('pbg',v==='1'?'1':'0')}}
+{const _l=loop;let _lc=0,_busy=false;loop=function(t){if(!(++_lc%20))_busy=!!document.querySelector('.sheet.open,#auth.show,#onb.show');if(OPT.pbg==='1'||_busy||document.hidden||scrollY>H+240){if(!reduce)requestAnimationFrame(loop);return}return _l(t)}}
+applyLook();
+
+/* ---------- logo TadxSystem ---------- */
+const TL=(id,sz)=>`<svg class="tl" width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="tg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient></defs><rect x="3" y="3" width="58" height="58" rx="19" fill="url(#tg${id})"/><path d="M19 23h26M32 23v21" stroke="#10203a" stroke-width="6.5" stroke-linecap="round" fill="none"/><g transform="rotate(-24 32 32)"><ellipse cx="32" cy="32" rx="27" ry="10.5" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2"/><circle r="3.6" fill="#fff"><animateMotion dur="5s" repeatCount="indefinite" path="M5 32a27 10.5 0 1 0 54 0a27 10.5 0 1 0 -54 0"/></circle></g></svg>`;
+$('#auB').innerHTML=TL('a',72)+'<div class="au-wm">Tadx<b>System</b></div>';
+
+/* ---------- offline / online s letadlem ---------- */
+const netEl=$('#net');let netT=0,wasOff=false;
+function netShow(kind,t,sm){clearTimeout(netT);netEl.classList.remove('off','on');netEl.classList.add(kind);
+  $('#netT').innerHTML=`<b>${t}</b><small>${sm}</small>${kind==='off'?'<button class="net-b" id="netB">Zkusit znovu</button>':''}`;const nb=$('#netB');if(nb)nb.onclick=netRetry;
+  requestAnimationFrame(()=>netEl.classList.add('show'))}
+function planeAnim(kind){const p=$('#netPl'),sk=$('#netI');if(!p)return;p.className='npl';void p.offsetWidth;
+  if(reduce||OPT.anim==='off'){p.className='npl '+(kind==='on'?'rest':'gone');return}
+  p.className='npl '+(kind==='off'?'take':'land');sk.classList.add('mv');clearTimeout(planeAnim.t);
+  planeAnim.t=setTimeout(()=>{sk.classList.remove('mv');p.className='npl '+(kind==='on'?'rest':'gone')},kind==='off'?2700:3100)}
+async function netRetry(){const b=$('#netB');if(!b)return;b.classList.add('busy');b.textContent='Zkouším…';
+  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=0&longitude=0&current=temperature_2m',{cache:'no-store'});if(r.ok){goOnline();return}}catch(e){}
+  b.classList.remove('busy');b.textContent='Pořád offline';setTimeout(()=>{const x=$('#netB');if(x)x.textContent='Zkusit znovu'},1800)}
+function goOffline(initial){wasOff=true;netShow('off','Jsi offline','Zobrazuji naposledy uložená data');if(initial)planeAnim('gone');else{vib();setTimeout(()=>planeAnim('off'),450)}}
+function goOnline(){if(!wasOff)return;wasOff=false;netShow('on','Jsi zase online','Aktualizuji předpověď…');vib();planeAnim('on');
+  setTimeout(()=>{if(S.place)load(S.place,true);const sm=$('#netT small');if(sm)sm.textContent='Předpověď je aktuální'},2600);netT=setTimeout(()=>netEl.classList.remove('show'),5600)}
+addEventListener('offline',()=>goOffline());addEventListener('online',goOnline);
+if(!navigator.onLine)goOffline(true);
+
+/* ---------- účet TadxSystem ---------- */
+const ACCS=()=>store.get('tadx.accs',{}),setAccs=a=>store.set('tadx.accs',a);
+const emailOk=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+async function hp(pw,salt){try{const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:100000,hash:'SHA-256'},k,256);return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;const t=salt+pw;for(let i=0;i<t.length;i++)h=((h<<5)+h)^t.charCodeAt(i);return 'x'+(h>>>0).toString(16)}}
+const RULES=[['8 a více znaků',p=>p.length>=8,1],['Malé písmeno',p=>/[a-z]/.test(p),1],['Velké písmeno',p=>/[A-Z]/.test(p),1],['Číslo',p=>/\d/.test(p),1],['Speciální znak (doporučeno)',p=>/[^A-Za-z0-9]/.test(p),0]];
+const COMMON=['password','heslo123','12345678','qwerty123','11111111','heslo1234','password1','letmein123'];
+const LV=[['Velmi slabé','#ff5a5f'],['Slabé','#ff8a4c'],['Slabé','#ff8a4c'],['Střední','#ffc94a'],['Silné','#8fe36a'],['Výborné','#3fd17f']];
+function pwScore(p,em){let s=RULES.filter(r=>r[1](p)).length;if(p.length>=12)s++;const u=(em||'').split('@')[0].toLowerCase();if(COMMON.includes(p.toLowerCase())||(u.length>=3&&p.toLowerCase().includes(u)))s=Math.min(s,1);return Math.min(s,5)}
+const pwOk=p=>RULES.every(r=>!r[2]||r[1](p))&&!COMMON.includes(p.toLowerCase());
+const pwMeter=id=>`<div class="pwm" id="${id}"><div class="pwb"><i></i><i></i><i></i><i></i><i></i></div><div class="pwl"><span class="pwt"></span></div><ul class="pwr">${RULES.map((r,i)=>`<li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>${r[0]}</li>`).join('')}</ul></div>`;
+function pwUpdate(id,p,em){const m=$('#'+id);if(!m)return;const sc=p?pwScore(p,em):0,lv=LV[sc];m.querySelectorAll('.pwb i').forEach((b,i)=>{b.style.background=i<sc?lv[1]:'';b.classList.toggle('on',i<sc)});const t=m.querySelector('.pwt');t.textContent=p?lv[0]:'Zadej heslo';t.style.color=p?lv[1]:'';m.querySelectorAll('.pwr li').forEach((li,i)=>li.classList.toggle('ok',!!p&&RULES[i][1](p)))}
+const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const fld=(id,type,label,ph,ac)=>`<label class="af"><span>${label}</span><div class="ai"><input id="${id}" type="${type}" placeholder="${ph}" autocomplete="${ac}" autocapitalize="off" spellcheck="false">${type==='password'?`<button type="button" class="eye" data-t="${id}" aria-label="Zobrazit heslo">${EYE}</button>`:''}</div></label>`;
+const gBtn=()=>`<button class="gfake locked au-g" type="button">${G_SVG}<span class="gl-t">Pokračovat přes Google</span><span class="gl-b">Již brzy</span></button>`;
+let authS={v:'login',code:'',email:'',msg:['',''],next:null};
+const AV={
+ login:()=>`<h2>Přihlášení</h2><p class="aus">Vítej zpět. Přihlas se k účtu TadxSystem.</p>${fld('aE','email','E-mail','jmeno@example.cz','email')}${fld('aP','password','Heslo','Tvoje heslo','current-password')}<div class="aerr" id="aErr"></div><button class="au-link" data-v="forgot">Zapomenuté heslo?</button><button class="ob-btn" id="aGo">Přihlásit se</button><div class="au-or"><span>nebo</span></div>${gBtn()}<div class="au-sw">Nemáš účet? <button data-v="reg">Vytvořit účet</button></div>`,
+ reg:()=>`<h2>Vytvořit účet</h2><p class="aus">Jedním účtem si uložíš oblíbená místa.</p>${fld('aN','text','Jméno','Jak ti máme říkat','name')}${fld('aE','email','E-mail','jmeno@example.cz','email')}${fld('aP','password','Heslo','Vymysli silné heslo','new-password')}${pwMeter('pwm')}${fld('aP2','password','Heslo znovu','Zopakuj heslo','new-password')}<div class="aerr" id="aErr"></div><button class="ob-btn" id="aGo">Vytvořit účet</button><div class="au-sw">Už máš účet? <button data-v="login">Přihlásit se</button></div>`,
+ forgot:()=>`<h2>Zapomenuté heslo</h2><p class="aus">Zadej e-mail účtu a vygenerujeme ti kód pro obnovení hesla.</p>${fld('aE','email','E-mail','jmeno@example.cz','email')}<div class="aerr" id="aErr"></div><button class="ob-btn" id="aGo">Získat kód</button><div class="au-sw"><button data-v="login">‹ Zpět na přihlášení</button></div>`,
+ reset:()=>`<h2>Nové heslo</h2><div class="au-code"><small>Kód pro obnovení. Aplikace zatím neodesílá e-maily, proto se kód zobrazí zde a platí 10 minut.</small><b>${authS.code}</b></div>${fld('aC','text','Zadej kód','6 číslic','one-time-code')}${fld('aP','password','Nové heslo','Nové heslo','new-password')}${pwMeter('pwm')}${fld('aP2','password','Nové heslo znovu','Zopakuj heslo','new-password')}<div class="aerr" id="aErr"></div><button class="ob-btn" id="aGo">Změnit heslo</button><div class="au-sw"><button data-v="login">‹ Zrušit</button></div>`,
+ done:()=>`<div class="au-ok"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 14-16"/></svg></div><h2>${authS.msg[0]}</h2><p class="aus">${authS.msg[1]}</p><button class="ob-btn" id="aGo">Hotovo</button>`
+};
+function authOpen(v='login'){const el=$('#auth');authView(v,'');el.classList.remove('hidden');requestAnimationFrame(()=>el.classList.add('show'))}
+function authClose(){const el=$('#auth');el.classList.remove('show');setTimeout(()=>el.classList.add('hidden'),520)}
+function authView(v,dir='f'){
+  authS.v=v;const box=$('#auV');box.className='au-views v-'+(dir||'f');box.innerHTML=AV[v]();box.scrollTop=0;
+  [...box.children].forEach((c,i)=>c.style.animationDelay=(i*.045)+'s');
+  box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vib();authView(b.dataset.v,b.dataset.v==='login'?'b':'f')});
+  box.querySelectorAll('.eye').forEach(b=>b.onclick=()=>{const i=$('#'+b.dataset.t);i.type=i.type==='password'?'text':'password';b.classList.toggle('on')});
+  const g=box.querySelector('.au-g');if(g)g.onclick=()=>{vib();g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');toast('Přihlášení přes Google bude dostupné již brzy')};
+  const pw=$('#aP'),em=$('#aE');if(pw&&$('#pwm')){pwUpdate('pwm','');pw.oninput=()=>pwUpdate('pwm',pw.value,em?em.value:authS.email)}
+  box.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const g2=$('#aGo');if(g2)g2.click()}}));
+  const go=$('#aGo');if(go)go.onclick=()=>authGo(v);authBind(v);
+  const f=box.querySelector('input');if(f)setTimeout(()=>f.focus({preventScroll:true}),400)}
+function aerr(m,id){const e=$('#aErr');e.textContent=m;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');const b=$('#aGo');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');if(id){const i=$('#'+id);if(i){const a=i.closest('.ai');a.classList.remove('bad');void a.offsetWidth;a.classList.add('bad')}}vib()}
+function afterLogin(u){S.user=u;store.set('tadx.user',u);const saved=store.get('tadx.favs.'+u.sub,[]);S.favs=[...saved,...S.favs.filter(f=>!saved.some(x=>Math.abs(x.lat-f.lat)<.05&&Math.abs(x.lon-f.lon)<.05))];saveFavs();const cw=$('#chipw');if(cw){cw.innerHTML=chips();bindChips()}dock();if(setEl.classList.contains('open'))renderSet(setPage,'')}
+async function authGo(v){
+  const g=id=>(($('#'+id)||{}).value)||'',em=g('aE').trim().toLowerCase(),pw=g('aP'),btn=$('#aGo');
+  if(v==='done'){if(authS.next){const n=authS.next;authS.next=null;authView(n,'f')}else authClose();return}
+  if(v==='login'){if(!emailOk(em))return aerr('Zadej platný e-mail.','aE');if(!pw)return aerr('Zadej heslo.','aP');
+    btn.classList.add('busy');const a=ACCS()[em],h=a?await hp(pw,a.salt):'';btn.classList.remove('busy');
+    if(!a||a.hash!==h)return aerr('E-mail nebo heslo nesedí. Zkus to znovu, nebo si heslo obnov.','aP');
+    afterLogin({sub:'e:'+em,name:a.name,email:em,pic:'',via:'tadx'});authS.msg=['Vítej zpět, '+a.name+'!','Jsi přihlášen a tvoje oblíbená místa jsou načtená.'];return authView('done','f')}
+  if(v==='reg'){const nm=g('aN').trim();if(nm.length<2)return aerr('Napiš své jméno.','aN');if(!emailOk(em))return aerr('Zadej platný e-mail.','aE');
+    if(ACCS()[em])return aerr('Tento e-mail už má účet. Zkus se přihlásit.','aE');
+    if(!pwOk(pw))return aerr('Heslo nesplňuje všechny povinné požadavky níže.','aP');if(pw!==g('aP2'))return aerr('Hesla se neshodují.','aP2');
+    btn.classList.add('busy');const salt=Math.random().toString(36).slice(2),h=await hp(pw,salt);btn.classList.remove('busy');
+    const A=ACCS();A[em]={name:nm,salt,hash:h,created:Date.now()};setAccs(A);afterLogin({sub:'e:'+em,name:nm,email:em,pic:'',via:'tadx'});
+    authS.msg=['Účet je hotový!','Vítej v TadxSystem, '+nm+'. Oblíbená místa se teď ukládají k tvému účtu.'];return authView('done','f')}
+  if(v==='forgot'){if(!emailOk(em))return aerr('Zadej platný e-mail.','aE');if(!ACCS()[em])return aerr('Pro tento e-mail jsme nenašli žádný účet.','aE');
+    authS.email=em;authS.code=String(Math.floor(100000+Math.random()*900000));authS.codeT=Date.now()+600000;return authView('reset','f')}
+  if(v==='reset'){if(g('aC').trim()!==authS.code)return aerr('Kód nesedí. Opiš ho z rámečku nahoře.','aC');if(Date.now()>authS.codeT)return aerr('Kód vypršel. Vyžádej si nový.','aC');
+    if(!pwOk(pw))return aerr('Heslo nesplňuje všechny povinné požadavky.','aP');if(pw!==g('aP2'))return aerr('Hesla se neshodují.','aP2');
+    const A=ACCS(),a=A[authS.email];a.salt=Math.random().toString(36).slice(2);a.hash=await hp(pw,a.salt);setAccs(A);authS.code='';
+    authS.msg=['Heslo změněno','Teď se můžeš přihlásit novým heslem.'];authS.next='login';return authView('done','f')}
+}
+$('#auX').onclick=authClose;$('#auth').addEventListener('click',e=>{if(e.target.id==='auth')authClose()});
+
+/* ---------- nastavení: účet, písmo, jednoduché pozadí ---------- */
+function postSet(){
+  const b=$('#setBody');if(!b)return;
+  if(setPage==='main'&&!S.user){const g=b.querySelector('.grp');if(g){g.innerHTML=`<div class="tsys"><div>${TL('s',54)}</div><div class="tx"><b>Tadx<i>System</i></b><small>Jeden účet pro oblíbená místa. Zdarma a bez reklam.</small></div></div><div class="tsys-b"><button class="tb pri" id="tLogin">Přihlásit se</button><button class="tb" id="tReg">Vytvořit účet</button></div><div class="tsys-g">${gBtn()}</div>`;
+    $('#tLogin').onclick=()=>{vib();authOpen('login')};$('#tReg').onclick=()=>{vib();authOpen('reg')};
+    const gb=g.querySelector('.au-g');gb.onclick=()=>{vib();gb.classList.remove('shake');void gb.offsetWidth;gb.classList.add('shake');toast('Přihlášení přes Google bude dostupné již brzy')}}}
+  if(setPage==='look'||setPage==='senior'){
+    b.insertAdjacentHTML('beforeend',`<div class="slab">Písmo a čtení</div><div class="grp">${sr('text','Písmo','Lexend a Atkinson zlepšují čitelnost, Dyslexie je pro dyslektiky',segHtml('segFN',[['std','Běžné'],['lex','Lexend'],['atk','Atkinson'],['dys','Dyslexie']],OPT.font||'std'))}${sr('list','Široké rozestupy','Větší mezery mezi písmeny, slovy a řádky',segHtml('segLS',[['0','Vypnuto'],['1','Zapnuto']],OPT.lsp||'0'))}${sr('sunmoon','Jednoduché pozadí','Bez animací počasí a krajiny, klidná jednobarevná plocha',segHtml('segPB',[['0','Vypnuto'],['1','Zapnuto']],OPT.pbg||'0'))}</div>`);
+    bindSeg('segFN',v=>setOpt('font',v));bindSeg('segLS',v=>setOpt('lsp',v));bindSeg('segPB',v=>setOpt('pbg',v))}
+}
+{const _r=renderSet;renderSet=function(...a){const r=_r.apply(this,a);try{postSet()}catch(e){console.error(e)}return r}}
+
+/* ---------- dock, nedávné, karty ---------- */
+$('#dkLoc').onclick=()=>{vib();locate()};
+function addRecent(p){let r=store.get('tadx.recent',[]).filter(x=>!(Math.abs(x.lat-p.lat)<.05&&Math.abs(x.lon-p.lon)<.05));r.unshift({name:p.name,cc:p.cc||'',country:p.country||'',admin:p.admin||'',lat:p.lat,lon:p.lon});store.set('tadx.recent',r.slice(0,6))}
+{const _b=bindRows;bindRows=function(){_b();res.querySelectorAll('.res').forEach(b=>b.addEventListener('click',()=>{const p=rows[+b.dataset.k];if(p&&p!=='LOC')addRecent(p)}))}}
+{const _d=defaultList;defaultList=function(){_d();const r=store.get('tadx.recent',[]);if(!r.length)return;const sec=[...res.querySelectorAll('.sec')].find(x=>/Popul/.test(x.textContent));if(!sec)return;
+  const w=document.createElement('div');w.innerHTML=`<div class="sec">Nedávno hledané</div><div class="rchips">${r.map((p,i)=>`<button class="rc" style="animation-delay:${i*.05}s" data-i="${i}">${esc(p.name)}</button>`).join('')}</div>`;sec.before(...w.childNodes);
+  res.querySelectorAll('.rc').forEach(b=>b.onclick=()=>{vib();closeSheet();S.lastTemp=null;setTimeout(()=>load(r[+b.dataset.i]),200)})}}
+{const rvo=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;rvo.unobserve(e.target);if(reduce||OPT.anim==='off'||OPT.enter==='0')return;e.target.animate([{opacity:0,transform:'translateY(28px) scale(.97)'},{opacity:1,transform:'none'}],{duration:650,easing:'cubic-bezier(.22,1,.36,1)'})}),{threshold:.06});
+  new MutationObserver(()=>document.querySelectorAll('#main .card:not([data-rv])').forEach(c=>{c.dataset.rv=1;if(c.getBoundingClientRect().top>innerHeight*.92)rvo.observe(c)})).observe($('#main'),{childList:true})}
+
+/* ---------- onboarding ---------- */
+{const o=OB[OB.length-1],oh=o.html;o.html=()=>oh().replace(/<\/div>$/,`<div class="ob-l">Písmo</div>${segHtml('obF',[['std','Běžné'],['lex','Lexend'],['atk','Atkinson'],['dys','Dyslexie']],OPT.font||'std')}</div>`)}
+{const _o=showOnb;showOnb=function(){_o();const el=$('#onb');el.insertAdjacentHTML('afterbegin','<div class="ob-prog"><i></i></div>');
+  const sync=()=>{const d=[...$('#obD').children],i=Math.max(0,d.findIndex(x=>x.classList.contains('on')));el.querySelectorAll('.ob-pg').forEach((p,k)=>p.classList.toggle('act',k===i));el.querySelector('.ob-prog i').style.width=((i+1)/d.length*100)+'%'};
+  new MutationObserver(sync).observe($('#obD'),{subtree:true,attributes:true,attributeFilter:['class']});sync();
+  bindSeg('obF',v=>setOpt('font',v))}}
+
+/* ============ 3.7 ============ */
+const sameP=(a,b)=>!!(a&&b&&Math.abs(a.lat-b.lat)<.05&&Math.abs(a.lon-b.lon)<.05);
+const GW=p=>LIVE.wx(p).catch(()=>demoWx(p));
+/* karty: co na sebe, dnes po částech */
+function outfit(){
+  const d=S.data,c=d.current,h=d.hourly,dy=d.daily,ft=c.apparent_temperature;
+  let ci=h.time.findIndex(t=>t>=c.time.slice(0,13)+':00');if(ci<0)ci=0;
+  const pp=Math.max(0,...h.precipitation_probability.slice(ci,ci+12).filter(x=>x!=null)),pr=Math.max(0,...(h.precipitation||[]).slice(ci,ci+12).filter(x=>x!=null));
+  const uv=dy.uv_index_max?dy.uv_index_max[0]:0,wind=Math.max(c.wind_speed_10m||0,(c.wind_gusts_10m||0)*.7),it=[];let head;
+  if(ft<=-5){head='Mrzne, obleč se do vrstev';it.push(['🧥','Zimní bunda'],['🧢','Čepice'],['🧤','Rukavice'],['🧣','Šála'])}
+  else if(ft<=3){head='Je zima';it.push(['🧥','Zimní bunda'],['🧢','Čepice'],['🧣','Šála'])}
+  else if(ft<=10){head='Chladno';it.push(['🧥','Teplá bunda nebo kabát'],['👖','Dlouhé kalhoty'])}
+  else if(ft<=16){head='Svěží počasí';it.push(['🧥','Lehká bunda'],['👕','Mikina nebo svetr'])}
+  else if(ft<=22){head='Příjemně';it.push(['👕','Triko s dlouhým rukávem'],['👖','Lehké kalhoty'])}
+  else if(ft<=28){head='Teplo';it.push(['👕','Tričko'],['🩳','Kraťasy nebo lehké šaty'])}
+  else{head='Horko';it.push(['👕','Lehké prodyšné oblečení'],['💧','Pij hodně vody'])}
+  if(pp>=50||pr>=.5)it.push(['☂️','Deštník nebo pláštěnka'],['🥾','Nepromokavá obuv']);
+  if([71,73,75,77,85,86].includes(c.weather_code))it.push(['🥾','Neklouzavá obuv']);
+  if(wind>=35)it.push(['🌬️','Větrovka']);
+  if(uv>=6&&c.is_day)it.push(['🕶️','Sluneční brýle'],['🧴','Krém s SPF']);else if(uv>=3&&c.is_day)it.push(['🧴','Krém s SPF']);
+  const seen={},list=it.filter(x=>seen[x[1]]?0:(seen[x[1]]=1));
+  const ws=S.unit==='F'?Math.round(wind*.621)+' mph':Math.round(wind)+' km/h';
+  return `<div class="of-h">${head}</div><div class="of-s">Pocitově ${T(ft)}° · déšť ${pp} % · vítr ${ws}</div><div class="of-c">${list.map((x,k)=>`<span style="--k:${k}"><b>${x[0]}</b>${x[1]}</span>`).join('')}</div>`}
+function partsHtml(){
+  const d=S.data,h=d.hourly,day=d.current.time.slice(0,10),nowH=+d.current.time.slice(11,13);
+  return [['Noc',0,5],['Ráno',6,11],['Odpoledne',12,17],['Večer',18,23]].map(([n,a,b])=>{
+    const ix=[];h.time.forEach((t,i)=>{if(t.slice(0,10)===day){const hr=+t.slice(11,13);if(hr>=a&&hr<=b)ix.push(i)}});if(!ix.length)return '';
+    const avg=ix.reduce((x,i)=>x+h.temperature_2m[i],0)/ix.length,pp=Math.max(0,...ix.map(i=>h.precipitation_probability[i]||0)),cnt={};
+    ix.forEach(i=>{const c=h.weather_code[i];cnt[c]=(cnt[c]||0)+1});const code=+Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x])[0];
+    return `<div class="pt${nowH>=a&&nowH<=b?' now':''}"><div class="pt-n">${n}</div>${icon(code,n==='Noc'||n==='Večer'?0:1)}<div class="pt-t">${T(avg)}°</div><div class="pt-p">${pp>=20?pp+' %':''}</div></div>`}).join('')}
+function addExtra(){
+  const m=$('#main');if(!m||!S.data||!S.data.current||!S.data.hourly)return;
+  m.querySelectorAll('.x37').forEach(e=>e.remove());
+  const an=[...m.querySelectorAll('.card')].find(c=>c.textContent.includes('Životní index'))||m.querySelector('.foot');if(!an)return;
+  an.insertAdjacentHTML('beforebegin',`<section class="card x37 reveal" style="--i:6"><div class="card-h">${LI('clock')}Dnes po částech</div><div class="pts">${partsHtml()}</div></section><section class="card x37 reveal" style="--i:7"><div class="card-h">${LI('thermo')}Co na sebe</div>${outfit()}</section>`)}
+{const _rd=render;render=function(...a){const r=_rd.apply(this,a);try{addExtra()}catch(e){console.error(e)}return r}}
+/* moje místa + porovnání */
+const plc=$('#plc');
+function plcOpen(){plcList();plc.classList.add('open');plc.setAttribute('aria-hidden','false');vib()}
+function plcClose(){plc.classList.remove('open');plc.setAttribute('aria-hidden','true')}
+function plcRefresh(){const cw=$('#chipw');if(cw){cw.innerHTML=chips();bindChips()}dock();const f=$('#fav');if(f&&S.place)f.classList.toggle('on',!!isFav(S.place))}
+function plcList(){
+  $('#plcT').textContent='Moje místa';$('#plcBack').classList.add('hidden');
+  const home=store.get('tadx.home',null),b=$('#plcBody');
+  b.innerHTML=`<div class="plc-add"><button class="tb pri" id="plcAdd">+ Přidat místo</button></div>`+(S.favs.length?S.favs.map((f,i)=>`<div class="pr" style="animation-delay:${i*.05}s"><button class="pr-main" data-g="${i}"><b>${esc(f.name)}</b><small>${esc([f.admin,f.country].filter(Boolean).join(', ')||f.cc||'')}</small></button><button class="pr-b${sameP(f,home)?' on':''}" data-h="${i}" aria-label="Domovské místo">⌂</button><button class="pr-b" data-c="${i}" aria-label="Porovnat">⇄</button><button class="pr-b" data-u="${i}" aria-label="Posunout nahoru">↑</button><button class="pr-b dn" data-d="${i}" aria-label="Odebrat">✕</button></div>`).join('')+`<p class="plc-n">⌂ nastaví místo, které se otevře po spuštění aplikace. ⇄ porovná místo s tím, které právě zobrazuješ.</p>`:`<div class="plc-e">Zatím nemáš žádná uložená místa.<br>Ulož město hvězdičkou vedle jeho názvu.</div>`);
+  $('#plcAdd').onclick=()=>{plcClose();setTimeout(()=>$('#btnSearch').click(),260)};
+  b.querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{vib();plcClose();S.lastTemp=null;setTimeout(()=>load(S.favs[+x.dataset.g]),260)});
+  b.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>{vib();const f=S.favs[+x.dataset.h];if(sameP(f,store.get('tadx.home',null))){store.set('tadx.home',null);toast('Domovské místo zrušeno')}else{store.set('tadx.home',f);toast(f.name+' je teď domovské místo')}plcList();if(setEl.classList.contains('open'))renderSet(setPage,'')});
+  b.querySelectorAll('[data-u]').forEach(x=>x.onclick=()=>{vib();const i=+x.dataset.u;if(i>0){[S.favs[i-1],S.favs[i]]=[S.favs[i],S.favs[i-1]];saveFavs();plcRefresh();plcList()}});
+  b.querySelectorAll('[data-d]').forEach(x=>x.onclick=()=>{vib();const f=S.favs.splice(+x.dataset.d,1)[0];saveFavs();plcRefresh();toast(f.name+' odebráno');plcList()});
+  b.querySelectorAll('[data-c]').forEach(x=>x.onclick=()=>{vib();plcCmp(S.favs[+x.dataset.c])})}
+async function plcCmp(q){
+  const a=S.place,b=$('#plcBody');$('#plcT').textContent='Porovnání';$('#plcBack').classList.remove('hidden');
+  if(sameP(a,q)){b.innerHTML='<div class="plc-e">Tohle místo právě zobrazuješ. Vyber jiné.</div>';return}
+  b.innerHTML='<div class="plc-e">Načítám…</div>';
+  const [A,B]=await Promise.all([S.data?Promise.resolve(S.data):GW(a),GW(q)]);
+  const col=(p,d,k)=>{const c=d.current,ws=S.unit==='F'?Math.round(c.wind_speed_10m*.621)+' mph':Math.round(c.wind_speed_10m)+' km/h';
+    return `<div class="cm" style="animation-delay:${k*.1}s"><h3>${esc(p.name)}</h3>${icon(c.weather_code,c.is_day)}<div class="big2">${T(c.temperature_2m)}°</div><div class="rw"><span>Max / min</span><b>${T(d.daily.temperature_2m_max[0])}° / ${T(d.daily.temperature_2m_min[0])}°</b></div><div class="rw"><span>Déšť</span><b>${d.daily.precipitation_probability_max[0]??0} %</b></div><div class="rw"><span>Vítr</span><b>${ws}</b></div><div class="rw"><span>Vlhkost</span><b>${Math.round(c.relative_humidity_2m)} %</b></div></div>`};
+  const df=Math.round(conv(B.current.temperature_2m)-conv(A.current.temperature_2m)),dd=Math.abs(df);
+  b.innerHTML=`<div class="cmp">${col(a,A,0)}${col(q,B,1)}</div><div class="cmp-s">${df===0?`V obou místech je teď stejná teplota.`:`${esc(q.name)} je teď o ${dd}° ${df>0?'teplejší':'chladnější'} než ${esc(a.name)}.`}</div>`}
+$('#plcBack').onclick=()=>{vib();plcList()};
+plc.querySelectorAll('[data-pclose]').forEach(e=>e.onclick=plcClose);
+addEventListener('keydown',e=>{if(e.key==='Escape')plcClose()});
+$('#pager').onclick=e=>{if(e.target.closest('i[data-i]'))return;plcOpen()};
+/* TadxSystem: správa účtu */
+const AVS=['🙂','😎','🤓','🦊','🐼','🐧','🌈','⚡'];
+AV.acct=()=>{const u=S.user,a=ACCS()[u.email]||{},av=a.av||'🙂';
+  return `<div class="ac-h"><div class="ac-av">${av}</div><div style="min-width:0"><h2>${esc(u.name)}</h2><p class="aus" style="margin:0;overflow:hidden;text-overflow:ellipsis">${esc(u.email)}</p></div></div><div class="ac-st"><div><b>${S.favs.length}</b><small>uložených míst</small></div><div><b>${a.created?new Date(a.created).toLocaleDateString('cs-CZ'):'–'}</b><small>člen od</small></div></div><div class="ac-l">Avatar</div><div class="ac-avs">${AVS.map(x=>`<button class="${x===av?'on':''}" data-av="${x}">${x}</button>`).join('')}</div>${fld('aN2','text','Jméno','Tvoje jméno','name')}<button class="tb pri ac-b" id="acSave">Uložit jméno</button><div class="ac-list"><button class="ac-r" data-v="chpw">🔑  Změnit heslo</button><button class="ac-r" id="acExp">⬇️  Zálohovat místa do souboru</button><button class="ac-r" id="acImp">⬆️  Obnovit místa ze zálohy</button><button class="ac-r" id="acOut">↪️  Odhlásit se</button><button class="ac-r danger" data-v="del">🗑️  Smazat účet</button></div><input type="file" id="acFile" accept=".json,application/json" hidden>`};
+AV.chpw=()=>`<h2>Změna hesla</h2><p class="aus">Zadej současné heslo a vymysli nové.</p>${fld('aO','password','Současné heslo','Současné heslo','current-password')}${fld('aP','password','Nové heslo','Nové heslo','new-password')}${pwMeter('pwm')}${fld('aP2','password','Nové heslo znovu','Zopakuj heslo','new-password')}<div class="aerr" id="aErr"></div><button class="ob-btn" id="aGo">Změnit heslo</button><div class="au-sw"><button data-v="acct">‹ Zpět</button></div>`;
+AV.del=()=>`<h2>Smazat účet</h2><p class="aus">Odstraní účet a jeho uložená místa z tohoto zařízení. Nelze to vrátit zpět. Pro potvrzení zadej heslo.</p>${fld('aP','password','Heslo','Heslo','current-password')}<div class="aerr" id="aErr"></div><button class="ob-btn danger" id="aGo">Smazat účet</button><div class="au-sw"><button data-v="acct">‹ Zrušit</button></div>`;
+function acExport(){const d={app:'TadxWeather',v:1,email:S.user.email,saved:Date.now(),favs:S.favs,home:store.get('tadx.home',null)},j=JSON.stringify(d,null,1);
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download='tadxweather-mista.json';document.body.appendChild(a);a.click();a.remove();toast('Záloha uložena do souboru')}catch(e){try{navigator.clipboard.writeText(j)}catch(x){}toast('Záloha zkopírována do schránky')}}
+function acImport(e){const fl=e.target.files[0];if(!fl)return;const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(d.app!=='TadxWeather'||!Array.isArray(d.favs))throw 0;let n=0;
+    d.favs.forEach(p=>{if(p&&p.name&&isFinite(p.lat)&&isFinite(p.lon)&&!S.favs.some(x=>sameP(x,p))){S.favs.push({name:String(p.name),cc:p.cc||'',country:p.country||'',admin:p.admin||'',lat:+p.lat,lon:+p.lon});n++}});
+    saveFavs();plcRefresh();toast(n?'Obnoveno míst: '+n:'Nic nového k obnovení')}catch(x){toast('Soubor se nepodařilo přečíst')}e.target.value=''};r.readAsText(fl)}
+function authBind(v){
+  const box=$('#auV'),re=()=>{if(setEl.classList.contains('open'))renderSet(setPage,'')};
+  if(v==='login'){const le=store.get('tadx.lastEmail','');if(le&&$('#aE'))$('#aE').value=le}
+  if(v==='acct'){$('#aN2').value=S.user.name;
+    box.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{vib();const A=ACCS();A[S.user.email].av=b.dataset.av;setAccs(A);box.querySelectorAll('[data-av]').forEach(x=>x.classList.toggle('on',x===b));box.querySelector('.ac-av').textContent=b.dataset.av;re()});
+    $('#acSave').onclick=()=>{const nm=$('#aN2').value.trim();if(nm.length<2){toast('Jméno musí mít aspoň 2 znaky');return}const A=ACCS();A[S.user.email].name=nm;setAccs(A);S.user.name=nm;store.set('tadx.user',S.user);box.querySelector('h2').textContent=nm;toast('Uloženo');re()};
+    $('#acExp').onclick=acExport;$('#acImp').onclick=()=>$('#acFile').click();$('#acFile').onchange=acImport;
+    $('#acOut').onclick=()=>{authClose();setTimeout(signOut,350)}}}
+{const _ae=aerr;aerr=function(m,id){if(authS.v==='login'&&m.startsWith('E-mail nebo heslo')){const em=(($('#aE')||{}).value||'').trim().toLowerCase(),L=store.get('tadx.lock',{}),x=L[em]||{n:0,t:0};x.n++;if(x.n>=5){x.t=Date.now()+60000;x.n=0;m='Příliš mnoho pokusů. Zkus to znovu za minutu, nebo si obnov heslo.'}L[em]=x;store.set('tadx.lock',L)}return _ae(m,id)}}
+{const _al=afterLogin;afterLogin=function(u){const L=store.get('tadx.lock',{});delete L[u.email];store.set('tadx.lock',L);store.set('tadx.lastEmail',u.email);_al(u)}}
+{const _ag=authGo;authGo=async function(v){
+  const g=id=>(($('#'+id)||{}).value)||'',em=g('aE').trim().toLowerCase(),pw=g('aP');
+  if(v==='login'){const L=store.get('tadx.lock',{})[em];if(L&&L.t>Date.now())return aerr('Příliš mnoho pokusů. Zkus to znovu za '+Math.ceil((L.t-Date.now())/1000)+' s.')}
+  if(v==='chpw'||v==='del'){const A=ACCS(),a=A[S.user.email],btn=$('#aGo');btn.classList.add('busy');const ok=a&&(await hp(v==='del'?pw:g('aO'),a.salt))===a.hash;btn.classList.remove('busy');
+    if(!ok)return aerr(v==='del'?'Heslo nesedí.':'Současné heslo nesedí.',v==='del'?'aP':'aO');
+    if(v==='chpw'){if(!pwOk(pw))return aerr('Heslo nesplňuje všechny povinné požadavky.','aP');if(pw!==g('aP2'))return aerr('Hesla se neshodují.','aP2');a.salt=Math.random().toString(36).slice(2);a.hash=await hp(pw,a.salt);setAccs(A);authS.msg=['Heslo změněno','Nové heslo už platí.'];authS.next='acct';return authView('done','f')}
+    const sub=S.user.sub;delete A[S.user.email];setAccs(A);store.set('tadx.favs.'+sub,[]);S.user=null;store.set('tadx.user',null);S.favs=store.get('tadx.favs',[]);plcRefresh();
+    if(setEl.classList.contains('open'))renderSet(setPage,'');authS.msg=['Účet smazán','Všechna data účtu byla odstraněna z tohoto zařízení.'];authS.next=null;return authView('done','f')}
+  return _ag(v)}}
+/* nastavení: místa + správa účtu */
+{const _p=postSet;postSet=function(){_p();if(setPage!=='main')return;const g=$('#setBody .grp');if(!g)return;const home=store.get('tadx.home',null);
+  if(S.user&&S.user.via==='tadx'){g.insertAdjacentHTML('beforeend','<div class="tsys-b one"><button class="tb pri" id="tManage">Spravovat účet TadxSystem</button></div>');$('#tManage').onclick=()=>{vib();authOpen('acct')};
+    const a=ACCS()[S.user.email],av=g.querySelector('.av');if(a&&a.av&&av){av.style.backgroundImage='none';av.textContent=a.av}}
+  g.insertAdjacentHTML('afterend',`<div class="grp"><button class="srw" id="tPl"><em class="si">${LI('heart')}</em><span class="tx">Moje místa a porovnání<small>${S.favs.length} uložených${home?' · domov: '+esc(home.name):''}</small></span>${I.arrow}</button></div>`);
+  $('#tPl').onclick=()=>{vib();plcOpen()}}}
+
 /* ---------- boot ---------- */
 function hideSplash(){const s=$('#splash');if(!s.classList.contains('out'))setTimeout(()=>s.classList.add('out'),Math.max(0,(OPT.senior==='1'?1400:2600)-(performance.now()-t0)))}
 const t0=performance.now();try{sessionStorage.setItem('tadx.seen','1')}catch(e){}
@@ -1628,7 +2053,7 @@ $('#spName').innerHTML=[...'Tadx'].map((c,i)=>`<span style="animation-delay:${.3
 {const m=['Načítám počasí…','Hledám nejbližší data…','Skládám předpověď…','Připravuji vzhled…'];let k=0;const e=$('#spSub'),iv=setInterval(()=>{if(!e||$('#splash').classList.contains('out')){clearInterval(iv);return}e.textContent=m[++k%m.length]},900)}
 if(!store.get('tadx.onb'))showOnb();
 setTheme('clear-night');requestAnimationFrame(loop);setTimeout(()=>$('#splash').classList.add('out'),9000);
-load(store.get('tadx.last',null)||CITIES[0]);
+load(store.get('tadx.home',null)||store.get('tadx.last',null)||CITIES[0]);
 })();
 </script>
 </body>
